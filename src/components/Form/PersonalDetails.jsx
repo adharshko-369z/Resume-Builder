@@ -53,7 +53,12 @@ export default function PersonalDetails({formData,errors,onChange}){
                     <label htmlFor="linkedinUrl">LinkedIn</label>
                     <input type="url" id="linkedinUrl" name="linkedin"{...commonAttributes} value={formData.personalDetails.linkedin} placeholder="https://linkedin.com/in/username" />
                     <p className="error-message" >{errors?.linkedin}</p>
-                </div>       
+                </div>
+                <div className="label-input-error-container">
+                    <label htmlFor="portfolioUrl">Portfolio</label>
+                    <input type="url" id="portfolioUrl" name="portfolio" {...commonAttributes} value={formData.personalDetails.portfolio} placeholder="https://portfolio.com" />
+                    <p className="error-message" >{errors?.portfolio}</p>
+                </div>        
         </section> 
         </>
     )

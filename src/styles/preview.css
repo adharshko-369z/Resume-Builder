@@ -102,14 +102,21 @@ ul{
     margin: .5em 0;
 }
 
+.project-top{
+    display: flex;
+    justify-content: space-between;
+}
+
 .project-technologies{
     font-style: italic;
 }
 
-.project-link{
-    display: flex;
-    gap: .3em;
-}
+
+
+    .project-links{
+        display: flex;
+        gap: .5em;
+    }
 
 .experience-top-style{
     display: flex;

@@ -31,7 +31,7 @@ export default function PdfResume({getData, skippedProjects, skippedExperience})
     },
     paragraph : {
         fontSize : 10,
-        lineHeight : 1.6
+        lineHeight : 1.6,
     },
     links : {
         color : "#161616"
@@ -42,8 +42,7 @@ export default function PdfResume({getData, skippedProjects, skippedExperience})
         gap : 5
     },
     locationData :{
-        flexDirection : "row",
-        paddingTop : 10,
+        flexDirection : "row"
     },
     educationData : {
         flexDirection : "row",
@@ -80,26 +79,26 @@ export default function PdfResume({getData, skippedProjects, skippedExperience})
 const projectsEl = getData.projects.map(project =>{
     return(
         <View key={project.id} style={[styles.paragraph, styles.listItemContanier]}>
-            <Text style={styles.textBold}>{project.projectTitle}</Text>
-            <Text style={{alignContent : "center", fontStyle : "italic"}}>{(project.technologies)}</Text>
+            <View style={{flexDirection : "row", justifyContent : "space-between"}}>
+                <Text style={styles.textBold}>{project.projectTitle}</Text>
+                <Text style={{alignContent : "center", fontStyle : "italic"}}>{(project.technologies)}</Text>
+            </View>
             <View style={{margin : 2}}>
                 {toBulletPoints(project.description).map((sentence, index) => {
                                         return(
                                             <View style={styles.bulletRow} key={index}>
                                                 <Text>• </Text>
-                                                <Text>{sentence}</Text>
+                                                <Text>{sentence.endsWith(".") ? sentence : `${sentence}.` }</Text>
                                             </View>
                                         )
                                     })}
             </View>
-            <View>
+            <View style={{flexDirection : "row", gap: "5"}}>
                 {project.projectGithub &&<View style={styles.projectLink}>
-                    <Text>GitHub:</Text>
-                    <Link style={styles.links} src={project.projectGithub}>{project.projectGithub.replace("https://", "")}</Link>
+                    <Link style={styles.links} src={project.projectGithub}>GitHub</Link>
                 </View>}
                 {project.projectLiveLink && <View style={styles.projectLink}>
-                    <Text>Live Link:</Text>
-                    <Link style={styles.links} src={project.projectLiveLink}>{project.projectLiveLink.replace("https://", "")}</Link>
+                    <Link style={styles.links} src={project.projectLiveLink}>Live Link</Link>
                 </View>}
             </View>
         </View>
@@ -138,6 +137,14 @@ return (
             </View>
             
             <View style={[styles.paragraph,styles.contactData]}>
+                 <View style={[styles.locationData, styles.paragraph]}>
+                    <Text>{getData.personalDetails.city}</Text>
+                    {getData.personalDetails.district && <Text style={{marginRight : 2}}>,</Text>}
+                    <Text>{getData.personalDetails.district}</Text>
+                    {getData.personalDetails.state && <Text style={{marginRight : 2}}>,</Text>}
+                    <Text>{getData.personalDetails.state}</Text>
+                </View>
+                {getData.personalDetails.phoneNumber && <Text>|</Text>}
                 <Text>{getData.personalDetails.phoneNumber}</Text>
                 {getData.personalDetails.email && <Text>|</Text>}
                 <Text>{getData.personalDetails.email}</Text>
@@ -147,13 +154,9 @@ return (
                 {getData.personalDetails.linkedin && <Text>|</Text>}
                 {getData.personalDetails.linkedin && 
                 <Link style={styles.links} src={getData.personalDetails.linkedin} >{getData.personalDetails.linkedin.replace("https://www.", "")}</Link>}
-            </View>
-            <View style={[styles.locationData, styles.paragraph]}>
-                <Text>{getData.personalDetails.city}</Text>
-                {getData.personalDetails.district && <Text style={{marginRight : 2}}>,</Text>}
-                <Text>{getData.personalDetails.district}</Text>
-                {getData.personalDetails.state && <Text style={{marginRight : 2}}>,</Text>}
-                <Text>{getData.personalDetails.state}</Text>
+                {getData.personalDetails.portfolio && <Text>|</Text>}
+                {getData.personalDetails.portfolio && 
+                <Link style={styles.links} src={getData.personalDetails.portfolio} >{getData.personalDetails.portfolio.replace("https://", "")}</Link>}
             </View>
             <View style={styles.summarySection}>
                 <Text style={styles.sectionHeading}>Summary</Text> 

@@ -7,29 +7,29 @@ export default function PreviewResume({getData, skippedProjects, skippedExperien
 
         return(
             <div key={project.id} className="project-resume-container list-item-contanier">
-                <p className="text-bold">{project.projectTitle}</p>
-                <p className="project-technologies" >{(project.technologies)}</p>
+                <div className="project-top">
+                    <p className="text-bold">{project.projectTitle}</p>
+                    <p className="project-technologies" >{(project.technologies)}</p>
+                </div>
                 <ul>
                     {toBulletPoints(project.description).map((sentence, index) => {
                         return(
-                            <li key={index} >{sentence}</li>
+                            <li key={index}>{sentence}</li>
                         )
                     })}
                 </ul>
-                <div>
+                <div className="project-links">
                     {project.projectGithub &&
                     <div className="project-link">
-                        <p>GitHub:</p>
                         <a href={project.projectGithub} target="_blank" rel="noopener noreferrer">
-                            {project.projectGithub.replace("https://", "")}
+                            GitHub
                         </a>
                     </div>
                     }
                     {project.projectLiveLink &&
                     <div className="project-link">
-                        <p>Live Link:</p>
                         <a href={project.projectLiveLink} target="_blank" rel="noopener noreferrer">
-                            {project.projectLiveLink.replace("https://", "")}
+                            Live Link
                         </a>
                     </div>
                     }
@@ -68,9 +68,16 @@ export default function PreviewResume({getData, skippedProjects, skippedExperien
             <h2>Resume Preview</h2>
             <section className="preview-resume-section"> 
                     <h2>{getData.personalDetails.fullName}</h2>
-                    <div className="contact-data">
+                        <div className="contact-data">
+                            <div className="location-data">
+                                <p>{getData.personalDetails.city}</p>
+                                <p className="seperater-comma">,</p>
+                                <p>{getData.personalDetails.district}</p>
+                                <p className="seperater-comma">,</p>
+                                <p>{getData.personalDetails.state}</p>
+                            </div>
+                        {getData.personalDetails.phoneNumber && <p>|</p>}
                         <p>{getData.personalDetails.phoneNumber}</p>
-
                         {getData.personalDetails.email && <p>|</p>}
                         <p>{getData.personalDetails.email}</p>
 
@@ -85,13 +92,12 @@ export default function PreviewResume({getData, skippedProjects, skippedExperien
                         <a href={getData.personalDetails.linkedin} target="_blank" rel="noopener noreferrer">
                             {getData.personalDetails.linkedin.replace("https://www.", "")}
                         </a>}
-                    </div>
-                    <div className="location-data">
-                            <p>{getData.personalDetails.city}</p>
-                            <p className="seperater-comma">,</p>
-                            <p>{getData.personalDetails.district}</p>
-                            <p className="seperater-comma">,</p>
-                            <p>{getData.personalDetails.state}</p>
+                        
+                        {getData.personalDetails.portfolio && <p>|</p>}
+                        {getData.personalDetails.portfolio && 
+                        <a href={getData.personalDetails.portfolio} target="_blank" rel="noopener noreferrer">
+                            {getData.personalDetails.portfolio.replace("https://", "")}
+                        </a>}
                     </div>
                 <div className="summary-resume-section">
                     <h3 className="preview-resume-section-heading">Summary</h3>      
