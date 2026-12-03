@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 // import example data 
 import { exampleResumeData } from "../data/exampleResumeData";
 
-const initialFormData = {
+export const initialFormData = {
     personalDetails:{
       fullName : "",
       phoneNumber : "",
@@ -53,10 +53,16 @@ const initialFormData = {
     }
   }
 
+  export function loadSavedData(){
+      try{
+        return JSON.parse(localStorage.getItem("resumeData")) ?? initialFormData
+      } catch {
+        return initialFormData
+      }
+    }
+
 export default function useResumeForm(){
-    const [formData, setFormData] = useState(
-        ()=> JSON.parse(localStorage.getItem("resumeData")) || initialFormData
-    )
+    const [formData, setFormData] = useState(loadSavedData)
 
     useEffect(()=>{
         localStorage.setItem("resumeData", JSON.stringify(formData))
