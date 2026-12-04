@@ -136,26 +136,6 @@ export default function useResumeForm(){
         
       }
     
-
-      function addExperience(){
-        setFormData(prevFormData=>{
-            return{
-              ...prevFormData,
-              experiences : [
-                ...prevFormData.experiences,
-                {
-                  id : crypto.randomUUID(),
-                  companyName : "",
-                  role : "",
-                  description : "",
-                  experienceStartDate : "",
-                  experienceEndDate : ""
-                }
-              ]
-            }
-          })
-      }
-    
       function addArrayItem(section){
         setFormData(prevFormData => {
           return{
@@ -186,7 +166,6 @@ export default function useResumeForm(){
         setFormData,
         handleChange,
         handleSubmit,
-        addExperience,
         addArrayItem,
         deleteArrayItem,
         clearResumeData,

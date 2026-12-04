@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 
-export default function Experience({formData, errors, onClick, deleteArrayItem, onChange, skippedExperience, setSkippedExperience, skipExperience}){
+export default function Experience({formData, errors, addArrayItem, deleteArrayItem, onChange, skippedExperience, setSkippedExperience, skipExperience}){
 
     useEffect(()=>{
             Object.values(formData.experiences).map(experience => {
@@ -69,7 +69,7 @@ export default function Experience({formData, errors, onClick, deleteArrayItem, 
                 <button type="button" className={skippedExperience ? "" : "skip-btn"} onClick={skipExperience}>{skippedExperience ? "Skipped" : "Skip"}</button>
             </div>
             {experiencesDivEl}
-            <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={onClick} disabled={formData.experiences.length === 2}>Add next experience</button>
+            <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={()=>addArrayItem("experiences")} disabled={formData.experiences.length === 2}>Add next experience</button>
         </section>
         </>
     )

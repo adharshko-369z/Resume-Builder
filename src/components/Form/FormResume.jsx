@@ -11,8 +11,6 @@ export default function FormResume({resumeFormData, resumeSteps}){
       formData,
       handleChange,
       handleSubmit,
-      // addProject,
-      addExperience,
       addArrayItem,
       deleteArrayItem
     }= resumeFormData
@@ -74,7 +72,7 @@ export default function FormResume({resumeFormData, resumeSteps}){
                     {isActive=== "experience" && 
                       <>
                         <div className="form-content">
-                          <Experience formData={formData} errors={errors} onClick={addExperience} deleteArrayItem={deleteArrayItem} onChange={handleChange} skipExperience={skipExperience} skippedExperience={skippedExperience} setSkippedExperience={setSkippedExperience}/>
+                          <Experience formData={formData} errors={errors} addArrayItem={addArrayItem} deleteArrayItem={deleteArrayItem} onChange={handleChange} skipExperience={skipExperience} skippedExperience={skippedExperience} setSkippedExperience={setSkippedExperience}/>
                         </div>
                       </>
                     }
