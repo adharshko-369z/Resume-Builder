@@ -1,4 +1,4 @@
-export default function Skills({formData,errors,onChange,onClick,deleteArrayItem}){
+export default function Skills({formData,errors,onChange,addArrayItem,deleteArrayItem}){
      
      const addBtnDisabled = formData.skills.length === 4 ? "add-disabled-btn" : ""
      const deleteBtnDisabled = formData.skills.length === 1 ? "delete-disabled-btn" : ""
@@ -36,7 +36,7 @@ export default function Skills({formData,errors,onChange,onClick,deleteArrayItem
         <section className="skills-section">
             <h2>Skills </h2>
             {skillsDivEl}
-            <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={onClick} disabled={formData.skills.length === 4}>Add next skill category</button>
+            <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={()=> addArrayItem("skills")} disabled={formData.skills.length === 4}>Add next skill category</button>
         </section>
     )
 }

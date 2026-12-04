@@ -53,6 +53,28 @@ export const initialFormData = {
     }
   }
 
+
+  const formCloneObjs = {
+    projects: {
+      projectTitle : "",
+      technologies : "",
+      description : "",
+      projectGithub : "",
+      projectLiveLink : ""
+    },
+    experiences: {
+      companyName : "",
+      role : "",
+      description : "",
+      experienceStartDate : "",
+      experienceEndDate : ""
+    },
+    skills: {
+      category : "",
+      skillsList : ""
+    }
+  }
+
   export function loadSavedData(){
       try{
         return JSON.parse(localStorage.getItem("resumeData")) ?? initialFormData
@@ -152,20 +174,16 @@ export default function useResumeForm(){
           })
       }
     
-      function addSkills(){
-        setFormData(prevFormData=>{
-            return{
-              ...prevFormData,
-              skills : [
-                ...prevFormData.skills,
-                {
-                  id : crypto.randomUUID(),
-                  category : "",
-                  skillsList : ""
-                }
-              ]
-            }
-          })
+      function addArrayItem(section){
+        setFormData(prevFormData => {
+          return{
+            ...prevFormData,
+            [section] : [
+              ...prevFormData[section],
+            {...formCloneObjs[section],id:crypto.randomUUID()}
+          ]
+          }
+        })
       }
     
       function deleteArrayItem(id,section){
@@ -188,7 +206,7 @@ export default function useResumeForm(){
         handleSubmit,
         addProject,
         addExperience,
-        addSkills,
+        addArrayItem,
         deleteArrayItem,
         clearResumeData,
         loadExampleData

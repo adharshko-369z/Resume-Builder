@@ -13,7 +13,7 @@ export default function FormResume({resumeFormData, resumeSteps}){
       handleSubmit,
       addProject,
       addExperience,
-      addSkills,
+      addArrayItem,
       deleteArrayItem
     }= resumeFormData
     
@@ -60,7 +60,7 @@ export default function FormResume({resumeFormData, resumeSteps}){
                     {isActive=== "skills" && 
                       <>
                         <div className="form-content">
-                          <Skills formData={formData} errors={errors} onClick={addSkills} deleteArrayItem={deleteArrayItem} onChange={handleChange}/>
+                          <Skills formData={formData} errors={errors} addArrayItem={addArrayItem} deleteArrayItem={deleteArrayItem} onChange={handleChange}/>
                         </div>
                       </>
                     }
