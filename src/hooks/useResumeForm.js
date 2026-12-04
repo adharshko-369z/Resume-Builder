@@ -136,25 +136,7 @@ export default function useResumeForm(){
         
       }
     
-      function addProject(){
-          setFormData(prevFormData=>{
-            return{
-              ...prevFormData,
-              projects : [
-                ...prevFormData.projects,
-                {
-                  id : crypto.randomUUID(),
-                  projectTitle : "",
-                  technologies : "",
-                  description : "",
-                  projectGithub : "",
-                  projectLiveLink : ""
-                }
-              ]
-            }
-          })
-      }
-    
+
       function addExperience(){
         setFormData(prevFormData=>{
             return{
@@ -204,7 +186,6 @@ export default function useResumeForm(){
         setFormData,
         handleChange,
         handleSubmit,
-        addProject,
         addExperience,
         addArrayItem,
         deleteArrayItem,

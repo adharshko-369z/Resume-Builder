@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 
-export default function Projects({formData, errors, onClick, deleteArrayItem, onChange, skippedProjects, setSkippedProjects, skipProjects}){
+export default function Projects({formData, errors, addArrayItem, deleteArrayItem, onChange, skippedProjects, setSkippedProjects, skipProjects}){
 
     useEffect(()=>{
         Object.values(formData.projects).map(project => {
@@ -65,7 +65,7 @@ export default function Projects({formData, errors, onClick, deleteArrayItem, on
                 <button type="button" className={skippedProjects ? "" : "skip-btn"} onClick={skipProjects}>{skippedProjects ? "Skipped" : "Skip"}</button>
             </div>
             {projectDivEl}
-           <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={onClick} disabled={formData.projects.length === 3}>Add next project</button>
+           <button className={`add-btn ${addBtnDisabled}`} type="button" onClick={()=> addArrayItem("projects")} disabled={formData.projects.length === 3}>Add next project</button>
         </section>
     )
 }

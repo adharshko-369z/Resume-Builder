@@ -11,7 +11,7 @@ export default function FormResume({resumeFormData, resumeSteps}){
       formData,
       handleChange,
       handleSubmit,
-      addProject,
+      // addProject,
       addExperience,
       addArrayItem,
       deleteArrayItem
@@ -67,7 +67,7 @@ export default function FormResume({resumeFormData, resumeSteps}){
                     {isActive=== "projects" && 
                       <>
                         <div className="form-content">
-                          <Projects formData={formData} errors={errors} onClick={addProject} deleteArrayItem={deleteArrayItem} onChange={handleChange} skipProjects={skipProjects} skippedProjects={skippedProjects} setSkippedProjects={setSkippedProjects}/>
+                          <Projects formData={formData} errors={errors} addArrayItem={addArrayItem} deleteArrayItem={deleteArrayItem} onChange={handleChange} skipProjects={skipProjects} skippedProjects={skippedProjects} setSkippedProjects={setSkippedProjects}/>
                         </div>
                       </>
                     }
