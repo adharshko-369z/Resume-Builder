@@ -91,7 +91,6 @@ export default function useResumeForm(){
       },[formData])
     
       function clearResumeData(){
-        localStorage.removeItem("resumeData")
         setFormData(initialFormData)
       }
     
