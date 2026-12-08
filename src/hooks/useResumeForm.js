@@ -119,9 +119,7 @@ export default function useResumeForm(){
               })      
             }
           })
-        }
-    
-        if(!arraySections.includes(section)){
+        }else{
           setFormData(prevFormData=>{
             return{
               ...prevFormData,
@@ -132,7 +130,6 @@ export default function useResumeForm(){
             }
           })
         }
-        
       }
     
       function addArrayItem(section){
