@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest"
-import { loadSavedData, initialFormData } from "./useResumeForm"
+import { loadSavedData } from "./useResumeForm"
+import { initialFormData } from "../data/formDefaults"
 
 afterEach(() => {
   vi.unstubAllGlobals()   // put the real globals back after each test

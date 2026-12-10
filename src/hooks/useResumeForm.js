@@ -1,87 +1,15 @@
 import { useState, useEffect } from "react";
-
-// import example data 
 import { exampleResumeData } from "../data/exampleResumeData";
+import { initialFormData, formCloneObjs } from "../data/formDefaults";
 
-export const initialFormData = {
-    personalDetails:{
-      fullName : "",
-      phoneNumber : "",
-      email : "",
-      city: "",
-      district : "",
-      state : "",
-      github : "",
-      linkedin : "",
-      portfolio : ""
-    },
-    education : {
-      degreeName : "",
-      institution : "",
-      educationStartDate : "",
-      educationEndDate : ""
-    },
-    projects : [
-      {
-        id : crypto.randomUUID(),
-        projectTitle : "",
-        technologies : "",
-        description : "",
-        projectGithub : "",
-        projectLiveLink : ""
-      }
-    ],
-    experiences : [
-      {
-        id : crypto.randomUUID(),
-        companyName : "",
-        role : "",
-        description : "",
-        experienceStartDate : "",
-        experienceEndDate : ""
-      }
-    ],
-    skills : [
-        {
-          id : crypto.randomUUID(),
-          category : "",
-          skillsList : ""
-        }
-      ],
-    summary : {
-      professionalSummary : ""
+
+export function loadSavedData(){
+    try{
+      return JSON.parse(localStorage.getItem("resumeData")) ?? initialFormData
+    } catch {
+      return initialFormData
     }
   }
-
-
-  const formCloneObjs = {
-    projects: {
-      projectTitle : "",
-      technologies : "",
-      description : "",
-      projectGithub : "",
-      projectLiveLink : ""
-    },
-    experiences: {
-      companyName : "",
-      role : "",
-      description : "",
-      experienceStartDate : "",
-      experienceEndDate : ""
-    },
-    skills: {
-      category : "",
-      skillsList : ""
-    }
-  }
-
-  export function loadSavedData(){
-      try{
-        return JSON.parse(localStorage.getItem("resumeData")) ?? initialFormData
-      } catch {
-        return initialFormData
-      }
-    }
 
 export default function useResumeForm(){
     const [formData, setFormData] = useState(loadSavedData)
